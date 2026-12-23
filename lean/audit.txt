@@ -1,0 +1,94 @@
+transitionTheorem : TransitionTheorem ℝ
+transitionTheorem : TransitionTheorem ℂ
+@transitionTheorem : ∀ {𝕜 : Type} [inst : RCLike 𝕜], TransitionTheorem 𝕜
+uniquenessTheorem : UniquenessTheorem ℝ
+uniquenessTheorem : UniquenessTheorem ℂ
+@uniquenessTheorem : ∀ {𝕜 : Type} [inst : RCLike 𝕜], UniquenessTheorem 𝕜
+def FrameUniform.TransitionTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (k : ℕ),
+    10 ^ 100 ≤ Real.log ↑k →
+      ∃ p₀,
+        IsCrossing k p₀ ∧
+          (∀ (p : ℝ), IsCrossing k p → p = p₀) ∧
+            2 - 2 / ↑k ≤ p₀ ∧
+              ∀ (d m N : ℕ),
+                1 ≤ m →
+                  m < d →
+                    N = k * d + m →
+                      (∃ v, IsRepeatedBasisOver 𝕜 k v) ∧
+                        (∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+                            IsRepeatedBasisOver 𝕜 k v → ∀ (p : ℝ), 0 < p → offEnergy p v = repeatedEnergy k d m) ∧
+                          (∀ (p : ℝ),
+                              0 < p →
+                                p ≤ p₀ →
+                                  ∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+                                    (∀ (i : Fin N), ‖v i‖ = 1) → repeatedEnergy k d m ≤ offEnergy p v) ∧
+                            ∀ (p : ℝ), p₀ < p → ∃ v, (∀ (i : Fin N), ‖v i‖ = 1) ∧ offEnergy p v < repeatedEnergy k d m
+def FrameUniform.UniquenessTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (k : ℕ),
+    10 ^ 100 ≤ Real.log ↑k →
+      ∀ (p₀ : ℝ),
+        IsCrossing k p₀ →
+          ∀ (d m N : ℕ),
+            1 ≤ m →
+              m < d →
+                N = k * d + m →
+                  ∀ (p : ℝ),
+                    0 < p →
+                      p < p₀ →
+                        ∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+                          (∀ (i : Fin N), ‖v i‖ = 1) →
+                            (offEnergy p v = repeatedEnergy k d m ↔ IsRepeatedBasisOver 𝕜 k v)
+def FrameUniform.offEnergy : {𝕜 : Type} → [RCLike 𝕜] → {d N : ℕ} → ℝ → (Fin N → EuclideanSpace 𝕜 (Fin d)) → ℝ :=
+fun {𝕜} [RCLike 𝕜] {d N} p v => ∑ i, ∑ j ∈ Finset.univ.erase i, ‖inner 𝕜 (v i) (v j)‖ ^ p
+def FrameUniform.repeatedEnergy : ℕ → ℕ → ℕ → ℝ :=
+fun k d m => ↑d * (↑k ^ 2 - ↑k) + 2 * ↑k * ↑m
+def FrameUniform.profile : ℕ → ℝ → ℝ → ℝ :=
+fun k p s => ↑k * s ^ p + 2 * ((1 - s) / 2) ^ (p / 2)
+def FrameUniform.IsCrossing : ℕ → ℝ → Prop :=
+fun k p => 1 < p ∧ p < 2 ∧ IsLeast (profile k p '' Set.Icc 0 1) 1
+def FrameEnergy.IsRepeatedBasisOver : (𝕜 : Type) →
+  [RCLike 𝕜] → {d N : ℕ} → ℕ → (Fin N → EuclideanSpace 𝕜 (Fin d)) → Prop :=
+fun 𝕜 [RCLike 𝕜] {d N} k v =>
+  ∃ b f c,
+    (∀ (i : Fin N), ‖c i‖ = 1 ∧ v i = c i • b (f i)) ∧
+      ∀ (a : Fin d), {i | f i = a}.card = k ∨ {i | f i = a}.card = k + 1
+part1 : Part1 ℝ
+part1 : Part1 ℂ
+part2 : Part2
+part3 : Part3 ℝ
+part3 : Part3 ℂ
+part4 : Part4 ℝ
+part4 : Part4 ℂ
+part5 : Part5 ℝ
+part5 : Part5 ℂ
+part6 : Part6 ℝ
+part6 : Part6 ℂ
+part7 : Part7 ℝ
+part7 : Part7 ℂ
+part8 : Part8 ℝ
+part8 : Part8 ℂ
+part9 : Part9
+part10 : Part10 ℝ
+part10 : Part10 ℂ
+part11 : Part11 ℝ
+part11 : Part11 ℂ
+part12 : Part12 ℝ
+part12 : Part12 ℂ
+'FrameUniform.transitionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.uniquenessTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.transition_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameUniform.part12' depends on axioms: [propext, Classical.choice, Quot.sound]

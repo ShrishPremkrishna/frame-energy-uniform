@@ -1,0 +1,738 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,tikz,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact transition of the p-frame energy for large multiplicities},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\newcommand{\step}[1]{\subsection*{#1}}
+
+\title[The exact transition of the $p$-frame energy]{The exact transition of the $p$-frame energy\\for large multiplicities}
+\author{Shrish Premkrishna}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 52C35; Secondary 42C15, 15A45, 51K99}
+\keywords{Frame potential, $p$-frame energy, orthonormal basis, energy minimization, phase transition}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Let $N=kd+m$ with $1\le m<d$. We consider $N$ unit vectors in $\R^d$ or $\C^d$ for which $\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible. Park, and Glazyrin and Park, conjectured that an orthonormal basis that is repeated as evenly as possible is optimal exactly up to an exponent that depends only on~$k$. We prove this for all sufficiently large~$k$. We also find the exponent. It is the one at which $2k+1$ vectors in a plane can do better by splitting into two groups of $k$ equal vectors and one vector halfway between them.
+Here ``large'' means $\log k\ge10^{100}$, so that $k$ has more than $4\cdot10^{99}$ decimal digits. The result says nothing about any $k$ whose decimal digits one could write out, and we made no attempt to lower the bound. For smaller $k\ge2$ the conjecture remains open. The theorem, with the uniqueness of the minimizers below the critical exponent, has been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$ and $p>0$ let
+\[
+ E_p(x_1,\dots,x_N)=\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p
+\]
+be their \emph{$p$-frame energy}, where the sum is over all ordered pairs. How small can it be? Write $N=kd+m$ with $k\ge1$ and $0\le m<d$. One candidate is an orthonormal basis with $m$ of its vectors taken $k+1$ times and the other $d-m$ taken $k$ times. We call it an \emph{evenly repeated basis}. Its energy is
+\begin{equation}\label{eq:value}
+ d(k^2-k)+2km
+\end{equation}
+for every $p$, because all inner products are $0$ or~$1$. If $m=0$, then it is optimal for all $p<2$, by a theorem of Ehler and Okoudjou~\cite[Theorem~3.5]{EO}. From now on let $1\le m<d$. For $p=2$ an evenly repeated basis is not optimal, since a tight frame of unit vectors has the smaller energy $N^2/d-N$, see Benedetto and Fickus~\cite{BF}. Therefore something has to happen at some $p<2$.
+
+Here is a competitor, see Figure~\ref{fig:planar}. In a plane with orthonormal basis $e_1,e_2$ the evenly repeated basis has $k+1$ copies of $e_1$ and $k$ copies of~$e_2$. Replace these $2k+1$ vectors by
+\begin{equation}\label{eq:planar}
+ e_1\quad\text{and}\quad k\text{ copies each of }\ \sqrt r\,e_1+\sqrt{1-r}\,e_2\ \text{ and }\ \sqrt r\,e_1-\sqrt{1-r}\,e_2,\qquad r=\frac{1-s}2,
+\end{equation}
+where $0\le s\le1$. The two groups have the inner product $-s$, and $\sqrt r$ is their inner product with~$e_1$. So the energy of the $2k+1$ vectors changes from $2k^2$ to $2k(k-1)+2k^2s^p+4kr^{p/2}$. The change is
+\begin{equation}\label{eq:change}
+ 2k\bigl(\Phi_p(s)-1\bigr),\qquad \Phi_p(s)=\Phi_{k,p}(s)=ks^p+2\Bigl(\frac{1-s}2\Bigr)^{p/2} .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=latex,line width=.7pt]
+ \begin{scope}
+  \draw[gray!60,line width=.3pt] (0,0) circle[radius=1.15];
+  \draw[->,line width=1.3pt] (0,0)--(0,1.15); \draw[->,line width=1.3pt] (0,0)--(1.15,0);
+  \node[font=\footnotesize,anchor=south] at (0,1.15) {$k+1$};
+  \node[font=\footnotesize,anchor=west] at (1.15,0) {$k$};
+ \end{scope}
+ \begin{scope}[xshift=6cm]
+  \draw[gray!60,line width=.3pt] (0,0) circle[radius=1.15];
+  \draw[->,line width=.5pt] (0,0)--(0,1.15);
+  \draw[->,line width=1.3pt] (0,0)--(41:1.15); \draw[->,line width=1.3pt] (0,0)--(139:1.15);
+  \node[font=\footnotesize,anchor=south] at (0,1.15) {$1$};
+  \node[font=\footnotesize,anchor=south west] at (41:1.12) {$k$};
+  \node[font=\footnotesize,anchor=south east] at (139:1.12) {$k$};
+ \end{scope}
+\end{tikzpicture}
+\caption{$2k+1$ unit vectors in a plane, with multiplicities. Left: an evenly repeated basis. Right: the competitor~\eqref{eq:planar}. The cosine of the angle between the two groups is~$-s$.}
+\label{fig:planar}
+\end{figure}
+
+So the evenly repeated basis cannot be optimal if $\Phi_p$ has a value below~$1$. For large $k$ this is the only obstruction, in all dimensions.
+
+\begin{theorem}\label{thm:main}
+Let $k$ be an integer with $\log k\ge10^{100}$. There is exactly one $p$ in $(1,2)$ with
+\begin{equation}\label{eq:crossing}
+ \min_{0\le s\le1}\Bigl(ks^p+2\Bigl(\frac{1-s}2\Bigr)^{p/2}\Bigr)=1 .
+\end{equation}
+Denote it by $p_k$. It satisfies $2-\frac2k\le p_k<2$. For all $d$, all $m$ with $1\le m<d$, and $N=kd+m$ the following holds.
+\begin{enumerate}
+\item If $0<p\le p_k$, then $E_p(x_1,\dots,x_N)\ge d(k^2-k)+2km$ for all unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$. So evenly repeated bases are optimal.
+\item If $0<p<p_k$, then equality holds in~\textup{(i)} only for evenly repeated bases, up to factors of absolute value one.
+\item If $p>p_k$, then some unit vectors in $\R^d$ have $E_p(x_1,\dots,x_N)<d(k^2-k)+2km$.
+\end{enumerate}
+\end{theorem}
+
+The condition on $k$ is enormous. The logarithm is natural, and $\log k\ge10^{100}$ means that $k$ has about $4\cdot10^{99}$ decimal digits or more. Nobody could ever write out its digits. So the theorem says nothing about any $k$ that one would compute with. The number $10^{100}$ is a convenient choice, and we made no attempt to lower it. To reach values of $k$ that occur in computations would need another idea, see the end of Section~\ref{sec:idea}.
+
+The exponent depends neither on $d$ and $m$ nor on the field. For $d=2$ and $m=1$ the theorem says that $p_k$ is the critical exponent for $2k+1$ vectors in the plane. So the plane decides for all dimensions.
+
+Theorem~\ref{thm:main} has been checked in Lean, see Section~\ref{sec:lean}. For $p=p_k$ evenly repeated bases are optimal, but the theorem does not say whether there are other minimizers.
+
+The asymptotic size of the exponent was known before. By a theorem of Eriksson~\cite[Theorem~2]{Eriksson} that is described below, $k(2-p_k)\to\frac1{2\log2}=0.7213\dots$ as $k\to\infty$.
+
+\step{The conjecture}
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured for every $k\ge1$ that there is an exponent $p_0=p_0(k)$, independent of $d$ and $m$, such that evenly repeated bases are optimal for $p<p_0$ and not for $p>p_0$, and that $p_0(k)\to2$ as $k\to\infty$. Theorem~\ref{thm:main} proves this for all $k$ with $\log k\ge10^{100}$, with $p_0(k)=p_k$. Both papers state the conjecture for real vectors and print the energy as $d(k^2-k)+2k$. For ordered pairs the last term has to be $2km$, as in~\eqref{eq:value}, and we read the conjecture in this way.
+
+For $k=1$ the conjecture holds with $p_0(1)=\log3/\log2$. This was first proved by Eriksson~\cite{Eriksson}, and a formal proof is in~\cite{P2}. For all $k\ge2$ with $\log k<10^{100}$ we know of no proof. What is easy holds for all $k\ge2$. There is exactly one $p_k$ with~\eqref{eq:crossing}, and evenly repeated bases are not optimal for $p>p_k$, see Lemma~\ref{lem:exponent}. The following numbers are numerical values, and we do not prove anything about them. For $k=2$ the number $p_k$ does not seem to be the right one. We computed $p_2\approx1.77777$, while Park~\cite[Section~III]{Park} found other vectors, namely
+\[
+ e_1,\ e_1,\ e_2,\ \pm\alpha e_1+\sqrt{1-\alpha^2}\,e_2\qquad\text{with }\alpha=0.4342\dots,
+\]
+that are as good as an evenly repeated basis already for $p=1.77766\dots$. For instance, for $p=1.7777$ and $\alpha=0.4342$ we computed the energy $8-0.000085$, and an evenly repeated basis has the energy~$8$. For $k=3$ we computed $p_3\approx1.840321171$, and this agrees with the value that Park reports from experiments with seven vectors in the plane. We do not know whether $p_0(k)=p_k$ for all $k\ge3$.
+
+\step{What was known}
+\emph{All dimensions.} Evenly repeated bases are optimal for $0<p\le\frac{2k}{k+1}$, for all $k$, $d$ and~$m$. This was first proved by V\'azquez Velasco~\cite{VV}, in a note of December~12, 2026, and with essentially the same proof in our paper~\cite{P1}. Another proof is in a working paper of Eriksson~\cite{Eriksson} of December~20, 2026. The competitor~\eqref{eq:planar} with $s=\frac1{2k}$ is in the note~\cite{VV}, with the consequence that the largest possible exponent is at most $2-(\frac1{2\log2}-o(1))\frac1k$, uniformly in $d$ and~$m$. Eriksson~\cite[Theorem~2]{Eriksson} proved that the largest possible exponent is $2-\frac1{2k\log2}+O(k^{-5/4})$, uniformly in $d$ and~$m$. We found both papers only after our papers~\cite{P1,P2} were public. The note~\cite{VV} determines the order of the gap $2-p$, and it says that the independence of the exact exponent of $d$ and $m$ remains open there. Eriksson also leaves this independence open for $k\ge2$.
+For $k=1$ there are earlier bounds of Glazyrin and Park~\cite{GP,Park}, all minimizers for $N=d+1$ and all $p<2$ are due to Xu and Xu~\cite{XX}, and the exact exponent with all minimizers for all $N<2d$ is due to Eriksson~\cite{Eriksson}, see also~\cite{P2}. For all $k$, but only for sufficiently small $p$ depending on $N$ and~$d$, the optimality of evenly repeated bases can be deduced with the methods of Lim and McCann~\cite{LM1,LM}, and the GitHub user mxym~\cite{mxym} proved it for real vectors with an explicit bound for~$p$.
+
+\emph{The plane.} For $2k+1$ vectors in the plane, let $p(2k+1)$ be the largest exponent up to which evenly repeated bases are optimal.
+\begin{itemize}
+\item The value was known for $k=1$ only. It is $\log3/\log2$, by Ehler and Okoudjou~\cite[Corollary~3.7]{EO}. For $k\ge2$ we know of no earlier proof of an exact value for any~$k$. Riley~\cite{Riley} gives a table of the known cases, of December~18, 2026. For odd numbers of vectors in the plane it leaves the range $\log3/\log2<p<2$ open.
+\item From below, $p(2k+1)\ge\log3/\log2$ for all $k$ is due to Ben-Av, Chen, Goldberger, Kang and Okoudjou~\cite[Theorem~1.1]{BCGKO}, after the bound $1.3$ of Glazyrin and Park~\cite{GP}. The GitHub user mikkolaaks0~\cite{Mik} proved $p(2k+1)\ge2-\frac8{2k+1}$ in Lean on December~10, 2026. This gives $p(2k+1)\to2$, which is part of the conjecture above for $d=2$ and was stated again in~\cite[Conjecture~3.3]{BCGKO}. It also follows, with the rate, from the formula of Eriksson above.
+\item The competitor with two groups of $k$ was first seen in experiments with five vectors. Chen, Gonzales, Goodman, Kang and Okoudjou~\cite[Section~3]{CGGKO} report minimizers of the form $x,x,y,y,z$ for $1.78<p<2$. Ben-Av et al.~\cite[Conjecture~3.4]{BCGKO} describe them as we do, with $z$ halfway between $x$ and~$y$, and conjecture that they are optimal from $p=1.7832\dots$ on. Between $1.77766\dots$ and this value they expect the vectors of Park that are displayed above. For all $k\ge3$ the vectors~\eqref{eq:planar} appear in the Lean files of~\cite{Mik2} for one exponent $p<2$, and in~\cite{VV} for large~$k$. Both are from December~12, 2026.
+\item Ben-Av et al.\ also conjectured that $p(2k+1)$ increases with~$k$. On December~1, 2026, the GitHub user MattGaiser~\cite{MG} submitted a Lean file for this and for the limit, with the remark that it had not been seen to compile from beginning to end. Another Lean proof of the monotonicity was submitted by the user mikkolaaks0~\cite{Mik2}. We have checked neither.
+\end{itemize}
+New here are the equality $p(2k+1)=p_k$ and the independence of $d$ and~$m$, both for large~$k$.
+
+\section{The idea of the proof}\label{sec:idea}
+
+\step{Saving and cost}
+Let $p=p_k$ and put $t_{ij}=\abs{\ip{x_i}{x_j}}^2$. As $p$ is close to~$2$, we compare with $p=2$. Let $S=\sum_ix_ix_i^*$ be the frame operator, so that $\sum_{i,j}t_{ij}=\tr S^2$. Including the terms with $i=j$, the energy of an evenly repeated basis is $B=m(k+1)^2+(d-m)k^2$. One finds
+\[
+ B-\tr S^2=\tr f(S),\qquad f(x)=(x-k)(k+1-x) .
+\]
+On the other hand, $t^{p/2}=t+C(t)$ with $C(t)\ge0$. Hence the vectors are at least as expensive as an evenly repeated basis if and only if
+\begin{equation}\label{eq:goal}
+ \tr f(S)\le\sum_{i,j}C(t_{ij}) .
+\end{equation}
+The left side is what one can save at $p=2$. It is positive only if eigenvalues of $S$ lie strictly between $k$ and $k+1$. The right side is the cost of all inner products that are neither $0$ nor $1$ in absolute value. With $\gamma=k(1-\frac p2)$, which is about $\frac1{4\log2}$, we have $C(t)\approx\frac\gamma k\,t\log\frac1t$.
+
+\step{Most vectors are copies}
+In a minimizer all vectors contribute about the same to the energy. It follows that every vector either has a cost that is not too small, or belongs to a line that contains about $k$ of the vectors. These lines are nearly orthogonal to each other. We replace them by axes $v_1,v_2,\dots$ that are exactly orthogonal. Then only few vectors $x_b$ are left, and we describe them by the squares $\pi_{bj}=\abs{\ip{x_b}{v_j}}^2$ of their coordinates.
+
+The diagonal entry of $S$ on the axis $v_j$ is about $n_j+\sum_b\pi_{bj}$ with an integer~$n_j$. An elementary inequality for $f$ shows that the saving is at most about $\sum_{b,j}\pi_{bj}(1-\pi_{bj})$. The cost is at least about $2\gamma\sum_{b,j}\pi_{bj}\log\frac1{\pi_{bj}}$, because $x_b$ meets about $k$ copies on each line and every pair is counted in both orders. Now for each probability vector $(\pi_j)$
+\begin{equation}\label{eq:entropyidea}
+ \sum_j\pi_j\log\frac1{\pi_j}\ge2\log2\,\sum_j\pi_j(1-\pi_j),
+\end{equation}
+with equality only for a single entry $1$ and for two entries~$\frac12$. Since $4\gamma\log2\approx1$, this is just enough for~\eqref{eq:goal}, up to errors. If it is nearly an equality, then almost all of the $x_b$ lie halfway between two axes, and every axis is used at most once. This is the competitor~\eqref{eq:planar}. The coordinates of $x_b$ may also have a part outside the axes. In these missing dimensions $S$ is close to $k$ as well, and therefore the $x_b$ have to pay for this part among themselves.
+
+\step{Many planes at once}
+This argument has relative errors, and it does not contradict anything if it is nearly sharp. Moreover, a configuration may contain many planes that are as in~\eqref{eq:planar} or close to it, and small errors in each of them could hide a real gain in one other place. For this reason we first find all planes that are nearly as in~\eqref{eq:planar} and nearly isolated from the rest. We call them blocks. Inside a block we do not estimate anything. There, the definition~\eqref{eq:crossing} of $p_k$ gives~\eqref{eq:goal} exactly. Let $R$ be the cost of all pairs outside the blocks, plus the gain of the configuration over an evenly repeated basis. Then all errors in the argument above can be bounded by a tiny multiple of~$R$, however small $R$ is.
+
+Suppose that there is a gain. Then $R>0$, and the argument, applied to what is outside the blocks, finds another vector halfway between two axes. It has all the properties of a block, but we have already removed all blocks. This contradiction shows that there is no gain, and that is the theorem.
+
+\step{Why $k$ has to be so large}
+The lines are replaced by orthogonal axes with an error that is about $R/\log k$, see~\eqref{eq:gram}. For the last step the errors must be smaller than the tolerances in the definition of a block, which are powers of ten such as $10^{-14}$. This is where we use $\log k\ge10^{100}$. Everywhere else it is enough that $\sqrt k$ is large. As the loss is a power of $1/\log k$, better constants alone will not lead to a reasonable range of~$k$.
+
+\section{Notation and numbers}\label{sec:numbers}
+
+We write $\norm x$ for the norm of a vector, and $\norm A$ and $\norm A_2$ for the operator norm and the Hilbert--Schmidt norm of a matrix. For Hermitian matrices, $A\le B$ means that $B-A$ is positive semidefinite. We use without comment that $\tr(AB)\ge0$ for positive semidefinite $A$ and $B$, that $\abs{\tr(AB)}\le\norm A_2\norm B_2$, and that $\norm A_2\le\tr A$ for positive semidefinite~$A$. ``Position'' means an index $i$ of a vector $x_i$, and ``contact'' means a number $t_{ij}=\abs{\ip{x_i}{x_j}}^2$. The \emph{line} of a position is the set of all positions whose vectors are multiples of the same vector. The vectors on a line are called its copies.
+
+Throughout, $\log k\ge10^{100}$, $p=p_k$ and
+\[
+ q=\frac p2,\qquad\gamma=k(1-q),\qquad\kappa=2\log2=1.386\dots,\qquad f(x)=(x-k)(k+1-x),
+\]
+\[
+ C(t)=t^q-t,\qquad\phi(t)=t\log\tfrac1t\ \ (\phi(0)=0)\qquad\text{for }0\le t\le1 .
+\]
+The constants in the proof are generous. Here are those that occur in more than one place. The other symbols are defined where they first occur, as listed.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$k^{-1/2}\le10^{-200}$ & errors with a power of $k$ & \eqref{eq:scale}\\
+$\gamma\approx0.3607$, $2\kappa\gamma\approx1$ & the balance of cost and saving & \eqref{eq:scale}\\
+$10^{-4}$ & distance of distinct lines, $t\le1-10^{-4}$ & Lemma~\ref{lem:separation}\\
+$\beta=10^{-14}$ & isolation of a block & Section~\ref{sec:blocks}\\
+$\eta=10^{-48}$, $10/\log k\le\eta^2$ & all errors from aligning the lines & \eqref{eq:gram}\\
+$10^{-40}$ & relative size of what is left in the end & \eqref{eq:small}\\
+$10^{-30}$, $10^{-24}$ & tests for a vector $x_b$ and for an axis & Section~\ref{sec:missed}\\
+\midrule
+$R$, $L=L_c+L_y$, $\tau$ & residual, contacts of the blocks, distance from planes & \eqref{eq:R}, \eqref{eq:outside}, \eqref{eq:leak}\\
+$W$, $V$, $H=I+Z$ & lines, axes, change of coordinates & \eqref{eq:gram}--\eqref{eq:Z}\\
+$\cS$, $U$, $\cB$, $h$ & blocks, other lines, remaining positions, number of axes & Section~\ref{sec:align}\\
+$X$, $\pi_{bj}$, $\nu_j$, $\nu$, $P$, $P_s$ & coordinates of the remaining vectors & Section~\ref{sec:quadratic}\\
+$\Delta$, $Y$, $Q$, $\Theta$ & diagonal errors, vectors $y_J$, lost squares, alignment & \eqref{eq:diagonal}, \eqref{eq:Q}, \eqref{eq:Theta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The exponent}\label{sec:exponent}
+
+\begin{lemma}\label{lem:exponent}
+Let $k\ge2$. There is exactly one $p\in(1,2)$ with~\eqref{eq:crossing}. For this $p=p_k$ the minimum is attained at some $s$ with $0<s<1$ such that, with $r=\frac{1-s}2$ and $q=\frac p2$,
+\begin{equation}\label{eq:critical}
+ r^{1-q}=1-\frac s2,\qquad ks^{p-1}(2-s)=1 .
+\end{equation}
+For $p>p_k$, and all $d$ and $1\le m<d$, evenly repeated bases of $kd+m$ vectors do not minimize~$E_p$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu(p)=\min_{[0,1]}\Phi_p$. This is continuous in $p$. For $1\le p\le2$ the minimum is not attained at $s=1$, because $\Phi_p(1)=k\ge2$ and $\Phi_p(0)=2^{1-p/2}\le\sqrt2$. For every fixed $s<1$ the number $\Phi_p(s)$ is strictly decreasing in~$p$. So $\mu$ is strictly decreasing on $[1,2]$. The function $\Phi_1$ is concave, and hence $\mu(1)=\min(\sqrt2,k)>1$. Moreover, $\mu(2)\le\Phi_2(\frac1{2k})=1-\frac1{4k}<1$. So there is exactly one $p\in(1,2)$ with $\mu(p)=1$.
+
+For this $p$ the minimum is not attained at $s=0$ since $\Phi_p(0)>1$. So it is attained at some $s$ with $0<s<1$, and $\Phi_p'(s)=0$. This says that $r^{q-1}=2ks^{p-1}$, and hence
+\[
+ 1=\Phi_p(s)=ks^p+2r\cdot2ks^{p-1}=ks^{p-1}(s+2(1-s))=ks^{p-1}(2-s) .
+\]
+This gives~\eqref{eq:critical}.
+
+Finally, let $p>p_k$, which may be larger than~$2$. As $1\le m<d$, an evenly repeated basis has a vector with multiplicity $k+1$ and one with multiplicity~$k$. Replace them by~\eqref{eq:planar} with a number $s<1$ at which $\Phi_{p_k}$ has the value~$1$. By~\eqref{eq:change} the energy changes by $2k(\Phi_p(s)-1)<2k(\Phi_{p_k}(s)-1)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+If $\log k\ge10^{100}$ and $p=p_k$, then $2-\frac2k\le p<2$ and
+\begin{equation}\label{eq:scale}
+ k^{-1/2}\le10^{-200},\qquad\frac{\log(2k)}k\le10^{-200},\qquad0.36\le\gamma\le0.361,\qquad\abs{2\kappa\gamma-1}\le10^{-190} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first two inequalities are clear. Let $s$ be as in Lemma~\ref{lem:exponent}. By~\eqref{eq:critical}, $s\le s^{p-1}\le\frac1k$. Taking logarithms in the first equation of~\eqref{eq:critical} we get
+\[
+ \gamma=k\,\frac{-\log(1-\frac s2)}{\log\frac1r},\qquad\log2\le\log\tfrac1r=\log2-\log(1-s)\le\log2+\tfrac2k .
+\]
+We use $u\le-\log(1-u)\le\frac u{1-u}$ with $u=\frac s2$. First, $1-q\le\frac s{(2-s)\log2}\le\frac1k$, that is, $p\ge2-\frac2k$. The second equation of~\eqref{eq:critical} says $ks=\frac{s^{2-p}}{2-s}$. It gives $ks\le\frac1{2-s}$. It also gives $s^{p-1}\ge\frac1{2k}$, and so $s\ge(2k)^{-2}$ because $p-1\ge\frac12$. Hence $s^{2-p}\ge(2k)^{-4/k}\ge1-\frac{4\log(2k)}k$ and $ks\ge\frac12(1-\frac{4\log(2k)}k)$. Therefore
+\[
+ \frac{1-4\log(2k)/k}{4(\log2+2/k)}\le\frac{ks/2}{\log2+2/k}\le\gamma\le\frac{ks}{(2-s)\log2}\le\frac1{(2-1/k)^2\log2} .
+\]
+Both ends differ from $\frac1{4\log2}=0.3606\dots$ by a relative error of at most $10\log(2k)/k$. As $2\kappa=4\log2$, the last two inequalities in~\eqref{eq:scale} follow.
+\end{proof}
+
+We need the following consequences for the cost $C(t)=t^q-t$. For $0<t\le1$,
+\begin{equation}\label{eq:cost}
+ C(t)=t\bigl(e^{(1-q)\log(1/t)}-1\bigr)\ge\frac\gamma k\,\phi(t)\ge\frac\gamma k\,t(1-t) .
+\end{equation}
+
+\section{A minimizer}\label{sec:minimizer}
+
+From now on let $\log k\ge10^{100}$, $p=p_k$, $1\le m<d$, $N=kd+m$, and let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$ for which $E_p$ is minimal. They exist by compactness. It is convenient to include the terms with $i=j$. Let
+\[
+ B=m(k+1)^2+(d-m)k^2=(2k+1)N-k(k+1)d
+\]
+be the energy of an evenly repeated basis with these terms, and let
+\[
+ \delta=B-\sum_{i,j}t_{ij}^q\ge0
+\]
+be the gain of the minimizer. We want to show that $\delta=0$. For $S=\sum_ix_ix_i^*$ we have $\tr S=N$ and $\tr S^2=\sum_{i,j}t_{ij}$, and hence
+\begin{equation}\label{eq:trace}
+ \tr f(S)=(2k+1)N-\tr S^2-k(k+1)d=B-\tr S^2=\delta+\sum_{i,j}C(t_{ij}) .
+\end{equation}
+
+\step{Rows}
+For $z\in\R^d$ or $\C^d$ let $F(z)=\sum_j\abs{\ip z{x_j}}^p$. Then
+\begin{equation}\label{eq:rows}
+ F(z)\ge k-1\ \text{ for all unit vectors }z,\qquad F(x_i)\le k+2\ \text{ for all }i .
+\end{equation}
+Indeed, if we replace $x_i$ by $z$, the energy does not decrease. So $F(z)\ge F(x_i)-1$ for all $z$ and~$i$. The mean of the numbers $F(x_i)$ is at least $\frac1N\tr S^2\ge\frac Nd\ge k$, by the inequality of Cauchy and Schwarz for the eigenvalues of~$S$, and it is at most $\frac BN\le k+1$. This proves~\eqref{eq:rows}.
+
+\step{Separation}
+Let $c_i=\sum_jC(t_{ij})$ be the cost of position~$i$.
+
+\begin{lemma}\label{lem:separation}
+If $c_i\le10^{-6}$, then for every $j$ either $t_{ij}=1$ or $t_{ij}\le1-10^{-4}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $1-10^{-4}<t_{ij}<1$. Let $x=x_i$, $y=x_j$, and let $\ip xy>0$ without loss of generality. For unit vectors let $\varrho(v,w)=(1-\abs{\ip vw}^2)^{1/2}$. This is $\frac1{\sqrt2}$ times the Hilbert--Schmidt distance of $vv^*$ and $ww^*$. So $\varrho(x,y)<10^{-2}$. We put
+\[
+ u=\frac{x-y}{\norm{x-y}},\qquad M_l=\max(\abs{\ip{x_l}x},\abs{\ip{x_l}y}) .
+\]
+
+\emph{First derivatives.} Since $p>1$, the function $F$ is differentiable. For the given position $i$, the vector $x$ minimizes $F(z)-\abs{\ip zx}^p$ among unit vectors~$z$, and the derivative of $\abs{\ip zx}^p$ at $z=x$ in tangential directions is zero. So the gradient of $F$ at $x$, for the real inner product $\re\ip\cdot\cdot$, is a multiple of $x$. As $F$ is homogeneous, the gradient is $pF(x)x$. In the same way it is $pF(y)y$ at~$y$. Let $J(w)=\abs w^{p-2}w$ and $J(0)=0$. The gradient of $F$ at $z$ is $p\sum_lJ(\ip{x_l}z)x_l$, where $\ip{x_l}z$ is linear in~$z$. We subtract the two gradients and take the inner product with $x-y$. As $1-\ip xy=\frac12\norm{x-y}^2$, the result is
+\[
+ \sum_l\re\Bigl(\overline{\bigl(J(\ip{x_l}x)-J(\ip{x_l}y)\bigr)}\,\ip{x_l}{x-y}\Bigr)=\bar F\,\norm{x-y}^2,\qquad\bar F=\tfrac12(F(x)+F(y)) .
+\]
+We claim that for all numbers $w,w'$ with $M=\max(\abs w,\abs{w'})>0$
+\begin{equation}\label{eq:monotone}
+ \re\bigl(\overline{(J(w)-J(w'))}(w-w')\bigr)\ge(p-1)M^{p-2}\abs{w-w'}^2 .
+\end{equation}
+Let $\abs w=1$ and $\abs{w'}=v\le1$. We may assume this by homogeneity, and we may also assume $v>0$. Then $J(w)-J(w')=(w-w')-(v^{p-2}-1)w'$ and $\re(\overline{w'}(w-w'))\le v(1-v)$. So the left side of~\eqref{eq:monotone} is at least $\abs{w-w'}^2-(v^{p-1}-v)(1-v)$. Since $v^{p-1}$ is concave, $v^{p-1}-v\le(2-p)(1-v)$. As $1-v\le\abs{w-w'}$, this proves~\eqref{eq:monotone}. We obtain
+\begin{equation}\label{eq:gradient}
+ \bar F\ge(p-1)\sum_{M_l>0}M_l^{p-2}\abs{\ip{x_l}u}^2 .
+\end{equation}
+
+\emph{Most copies are close to $x$.} Let $I=\{l:t_{il}>\frac12\}$, and let $I^c$ be the set of all other positions. By~\eqref{eq:cost} we have $\sum_l\min(t_{il},1-t_{il})\le2\sum_lt_{il}(1-t_{il})\le6\cdot10^{-6}k$. Since $\sum_lt_{il}=F(x)-c_i$, it follows from~\eqref{eq:rows} that
+\[
+ (1-10^{-5})k\le\abs I\le1.1k,\qquad\sum_{l\in I}(1-t_{il})\le6\cdot10^{-6}k,\qquad\sum_{l\in I^c}t_{il}^q\le6\cdot10^{-6}k+c_i .
+\]
+By the triangle inequality for $\varrho$,
+\[
+ \sum_{l\in I}\varrho(y,x_l)^2\le2\sum_{l\in I}(1-t_{il})+2\abs I\varrho(x,y)^2\le3\cdot10^{-4}k .
+\]
+So the positions in $I$ contribute at least $\abs I-3\cdot10^{-4}k$ to $F(y)\le k+2$. The others contribute at most $4\cdot10^{-4}k$. Together with the corresponding bound for $x$ this gives
+\[
+ A:=\sum_{l\in I^c}M_l^p\le10^{-3}k .
+\]
+
+\emph{They are nearly orthogonal to $u$.} We have $\abs{\ip ux}=\frac12\norm{x-y}\le\frac1{\sqrt2}\varrho(x,y)$. The part of $x_l$ orthogonal to $x$ has the squared norm $1-t_{il}$. Hence
+\[
+ \sum_{l\in I}\abs{\ip{x_l}u}^2\le\abs I\varrho(x,y)^2+2\sum_{l\in I}(1-t_{il})\le2\cdot10^{-4}k .
+\]
+As $p\ge1$, the inequality of Cauchy and Schwarz gives $\sum_I\abs{\ip{x_l}u}^p\le(1.1\cdot2\cdot10^{-4})^{1/2}k\le0.02k$. By~\eqref{eq:rows} for $z=u$,
+\[
+ A':=\sum_{l\in I^c}\abs{\ip{x_l}u}^p\ge0.95k .
+\]
+
+\emph{Conclusion.} Let $\alpha=\frac{2-p}p$, $w=M_l^p$ and $b=\abs{\ip{x_l}u}^p$. For $b>0$ and any $\lambda>0$ we use $e^\theta\ge1+\theta$ and $\log\theta\ge1-\frac1\theta$ to get
+\[
+ M_l^{p-2}\abs{\ip{x_l}u}^2=b\Bigl(\frac bw\Bigr)^\alpha\ge b+\alpha b\log\frac bw\ge b+\alpha\bigl((1+\log\lambda)b-\lambda w\bigr) .
+\]
+For $b=0$ this is trivial. Take $\lambda=1$ for $l\in I$ and $\lambda=512$ for $l\in I^c$. As $w\le1$, the sum of the terms in brackets is at least $(1+9\log2)A'-512A-\abs I\ge5.2k$. The sum of the $b$ is $F(u)$. So~\eqref{eq:gradient} and $F(u)\ge\bar F-1$ give
+\[
+ \bar F\ge(p-1)(\bar F-1+5.2\,\alpha k),\qquad\text{or}\qquad5.2(p-1)\alpha k\le(2-p)\bar F+p-1 .
+\]
+Here $(2-p)k=2\gamma$. By~\eqref{eq:scale} the left side is $5.2\,\frac{p-1}p\,2\gamma>1.8$, and by~\eqref{eq:rows} the right side is at most $2\gamma(1+\frac2k)+1<1.8$. This is a contradiction.
+\end{proof}
+
+\section{Planar blocks}\label{sec:blocks}
+
+A \emph{block} is a set of $2k+1$ positions. It consists of two lines with exactly $k$ copies each and of one more position, whose vector we denote by~$y$, with the following properties. (The letter $y$ no longer has its meaning from the last proof.)
+\begin{itemize}
+\item The inner product of the two lines has an absolute value $s$ with $0.48\le ks\le0.52$.
+\item The contacts of $y$ with both lines are in $[0.4,0.6]$. They are in $[0.48,0.52]$ if $y$ is replaced by its normalized orthogonal projection onto the plane of the two lines.
+\item All contacts between positions in the block and positions outside are at most $\beta=10^{-14}$.
+\end{itemize}
+Each block is a connected component of the graph in which positions $i,j$ with $t_{ij}>\beta$ are adjacent. So two different blocks are disjoint. In this section let $\cS$ be the set of all blocks. For $J\in\cS$ let $y_J$ be the additional vector, and let $u_J,u_J'$ be unit vectors on the two lines, which we call the \emph{selected lines}.
+
+The \emph{residual} is
+\begin{equation}\label{eq:R}
+ R=\delta+\sum C(t_{ij})\quad\text{over all ordered pairs $(i,j)$ that are not inside one block.}
+\end{equation}
+
+\begin{proposition}\label{prop:R}
+If $\log k\ge10^{100}$ and $p=p_k$, then $\delta=0$.
+\end{proposition}
+
+This is the main point, and Sections~\ref{sec:align}--\ref{sec:missed} prove it. In the rest of this section we treat the inside of the blocks, we deduce the theorem from Proposition~\ref{prop:R}, and we prepare its proof.
+
+\step{Inside a block}
+Consider a block $J$ and choose $u_J,u_J'$ with $\ip{u_J}{u_J'}=-s$. The unit vectors $w,w'$ in the directions of $u_J-u_J'$ and $u_J+u_J'$ form an orthonormal basis of the plane, and
+\begin{equation}\label{eq:MJ}
+ u_Ju_J^*+u_J'u_J'^*=(1+s)ww^*+(1-s)w'w'^* .
+\end{equation}
+Let $W_J=(w,w')$, and let $M_J$ be the diagonal matrix with entries $1+s$ and $1-s$. Let $\sigma_J$ be the distance of $y_J$ from the plane. Its projection is $(1-\sigma_J^2)^{1/2}W_Jt_J$ with a unit vector $t_J$ with two components. Let
+\[
+ K_J=kM_J+t_Jt_J^* .
+\]
+This $2\times2$ matrix is the frame operator of the block if $y_J$ is replaced by its normalized projection~$W_Jt_J$.
+
+\begin{lemma}\label{lem:local}
+For each block the sum of $C(t_{ij})$ over all pairs inside the block is at least $\tr f(K_J)$.
+\end{lemma}
+
+\begin{proof}
+First let $y=y_J$ be in the plane. In a suitable orthonormal basis $e_1,e_2$ the two lines are those in~\eqref{eq:planar}. Let $v$ be the square of the absolute value of the second coordinate of~$y$. Then the contacts of $y$ with the two lines are $r+sv+\theta$ and $r+sv-\theta$ with $\theta^2\le4r(1-r)v(1-v)\le v$. They are in $[0.48,0.52]$, and so are $r$ and $r+sv$. On this interval the derivatives of $g(t)=t^q$ satisfy $g'\ge0.99$ and $\abs{g''}\le0.8/k$ by~\eqref{eq:scale}. By Taylor's formula,
+\[
+ g(r+sv+\theta)+g(r+sv-\theta)\ge2g(r)+1.98\,sv-0.8\,\frac{\theta^2}k\ge2r^q+0.15\,\frac vk .
+\]
+Therefore the sum of $t_{ij}^q$ over all pairs in the block is at least
+\[
+ 2k^2+1+2k(ks^p+2r^q)+0.3v\ge2k^2+1+2k=k^2+(k+1)^2 .
+\]
+Here we have used~\eqref{eq:crossing}. The sum of $t_{ij}^q$ is the sum of $C(t_{ij})$ plus $\tr K_J^2$, and since $\tr K_J=2k+1$, we have $\tr f(K_J)=k^2+(k+1)^2-\tr K_J^2$. This proves the lemma in this case.
+
+In general let $\sigma=\sigma_J$. If we replace the projection of $y$ by its normalization, the two contacts of $y$ are multiplied by $(1-\sigma^2)^{-1}$. Before and after this they are in $[0.4,0.6]$. There $C$ is decreasing, because $C'(t)=qt^{q-1}-1<0$ by $\log q\le-(1-q)$ and $\log\frac1t<1$. So the sum of the costs for $y$ itself is at least that for its normalized projection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, given Proposition~\ref{prop:R}]
+The statements on~$p_k$ and part~(iii) of the theorem are in Lemmas~\ref{lem:exponent} and~\ref{lem:scale}.
+
+Let $p=p_k$. By Proposition~\ref{prop:R} the minimum is the energy of an evenly repeated basis. For $0<p<p_k$ and unit vectors $x_1,\dots,x_N$ we have $E_p\ge E_{p_k}$, because $\abs{\ip{x_i}{x_j}}\le1$. This proves part~(i) of the theorem.
+
+For part~(ii), let equality hold for some $p<p_k$. Then all $\abs{\ip{x_i}{x_j}}$ are $0$ or~$1$. So the vectors lie on $d$ orthogonal lines with multiplicities $n_1,\dots,n_d\ge0$, where $\sum_ln_l=N$. These numbers are the eigenvalues of~$S$, and $\tr S^2$ is the energy with the terms $i=j$, that is,~$B$. As in~\eqref{eq:trace} we get $\sum_lf(n_l)=B-\tr S^2=0$. As $f(n)\le0$ for all integers $n$, with equality only for $n\in\{k,k+1\}$, all $n_l$ are $k$ or $k+1$. This is an evenly repeated basis.
+\end{proof}
+
+\step{Contacts of the blocks with the outside}
+Let $D_0=\sum_{J\in\cS}\tr f(K_J)$. Let $kL_c$ be the sum of $t_{ij}^q$ over all ordered pairs for which $i$ is on a selected line and $j$ is outside the block of~$i$. Let $kL_y$ be the same sum for the positions $i$ of the vectors~$y_J$, and let $L=L_c+L_y$. Then
+\begin{equation}\label{eq:outside}
+ \tr f(S)\ge D_0+R,\qquad\sum C(t_{ij})\ge11L\quad\text{over these pairs, and hence }11L\le R .
+\end{equation}
+The first inequality is~\eqref{eq:trace} with Lemma~\ref{lem:local}. For the second one, all these $t=t_{ij}$ are at most $\beta$, and $C(t)=t^q(1-t^{1-q})\ge t^q(1-\beta^{\gamma/k})$. Now $\gamma\log\frac1\beta\ge11.6$, and so $k(1-\beta^{\gamma/k})\ge11$.
+
+The vectors $y_J$ are close to the planes of their blocks if $R$ is small. With $\eta=10^{-48}$ we have
+\begin{equation}\label{eq:leak}
+ \tau:=\sum_{J\in\cS}\sigma_J^2\le1.02L_y+\eta^2R .
+\end{equation}
+To see this, let $w=y_J-cu_J-c'u_J'$ be the component of $y_J$ orthogonal to the plane, so that $\norm w=\sigma_J$. The eigenvalues of the Gram matrix of $u_J,u_J'$ are $1\pm s$, and hence $\abs c^2+\abs{c'}^2\le\frac1{1-s}\le2$. If $\sigma_J>0$, then~\eqref{eq:rows} for $w/\sigma_J$ gives $F(w)\ge\sigma_J^p(k-1)\ge\sigma_J^2(k-1)$. The two lines contribute nothing to $F(w)$, and $y_J$ contributes $\sigma_J^{2p}\le\sigma_J^2$. For a position $i$ outside the block we use the convexity of $\theta^p$ with the weights $\frac{100}{101}$ and $\frac1{101}$, and then $q\le1$:
+\[
+ \abs{\ip w{x_i}}^p\le1.01\abs{\ip{y_J}{x_i}}^p+101\abs{\ip{cu_J+c'u_J'}{x_i}}^p\le1.01\abs{\ip{y_J}{x_i}}^p+202\bigl(\abs{\ip{u_J}{x_i}}^p+\abs{\ip{u_J'}{x_i}}^p\bigr) .
+\]
+We add this for all $i$ outside the block, and then for all blocks. Each selected line has $k$ copies. So
+\[
+ (k-2)\tau\le1.01kL_y+202L_c .
+\]
+As $L_c\le R$, this implies~\eqref{eq:leak}. Both~\eqref{eq:outside} and~\eqref{eq:leak} remain true if $\cS$ is replaced by a subset, and $R$, $D_0$, $L_c$, $L_y$ and $\tau$ are defined with this subset.
+
+\section{Orthogonal axes}\label{sec:align}
+
+\emph{From now on we suppose that $\delta>0$. Then $R\ge\delta>0$. In Section~\ref{sec:missed} this will lead to a contradiction.}
+
+\step{Core lines}
+We consider the selected lines and in addition all other lines with $c_i\le k^{-1/2}$, where $c_i$ is the common cost of their positions. We call all of them \emph{core lines}. They form \emph{groups}. A group consists either of the two selected lines of a block or of one core line that is not selected. Let $n_j$ be the number of copies on the line~$j$, and let $u_j$ be a unit vector on it. Then
+\begin{equation}\label{eq:core}
+ k-3\cdot10^4\sqrt k\le n_j\le k+2,\qquad\abs{\ip{u_i}{u_j}}^2\le k^{-1/3}\ \text{ if $i$ and $j$ are in different groups.}
+\end{equation}
+The upper bound for $n_j$ follows from~\eqref{eq:rows}. For selected lines $n_j=k$. For the others, all contacts with positions off the line are at most $1-10^{-4}$ by Lemma~\ref{lem:separation}. So by~\eqref{eq:cost} the sum of these contacts is at most $10^4kc_j/0.36\le2.8\cdot10^4\sqrt k$, and the lower bound for $n_j$ follows from $F(u_j)\ge k-1$. For the second part of~\eqref{eq:core}, the $n_j$ copies on the line $j$ contribute at most $k+2-n_i$ to $F(u_i)$.
+
+\step{The Gram matrix}
+For a block $J$ let $W_J=(w,w')$ be the orthonormal basis of its plane from~\eqref{eq:MJ}. For a group with one line $u_j$ let $W_j=u_j$. Let $W$ be the matrix that consists of all columns of all these~$W_J$. Then
+\begin{equation}\label{eq:gram}
+ k\norm{W^*W-I}_2^2\le\frac{10R}{\log k}\le\eta^2R .
+\end{equation}
+In fact, by~\eqref{eq:cost} and~\eqref{eq:core} the cost of the contact $t$ of two lines in different groups is at least $\frac{0.36\log k}{3k}t$. There are at least $(0.99k)^2$ such pairs of positions for each ordered pair of lines. So the sum of $\abs{\ip{u_i}{u_j}}^2$ over all ordered pairs of core lines in different groups is at most $\frac{9R}{k\log k}$. By~\eqref{eq:MJ} the projection $W_JW_J^*$ is at most $(1-s)^{-1}(u_Ju_J^*+u_J'u_J'^*)$. Hence, for different groups $J$ and $K$, the number $\norm{W_J^*W_K}_2^2=\tr(W_JW_J^*W_KW_K^*)$ is at most $1.01$ times the sum of $\abs{\ip{u_i}{u_j}}^2$ over the lines $i$ in $J$ and $j$ in~$K$. Inside the groups $W^*W-I$ vanishes.
+
+If $W$ has more than $d$ columns, we discard groups until at most $d$ columns are left. At most $\norm{W^*W-I}_2^2\le\eta^2R/k$ groups are discarded, because each discarded group has at least one column, and the number of columns in excess of $d$ is at most the dimension of the kernel of $W^*W$. If a block is discarded, then all its $2k+1$ positions count as remaining positions from now on. Let $\cS$ be the set of the blocks that are left, let $U$ be the set of the core lines that are left and are not selected, and let $\cB$ be the set of all positions that are neither on a line in $U$ nor in a block in~$\cS$. From now on $R$, $D_0$, $L_c$, $L_y$, $\tau$ and $W$ are defined with these sets. The residual $R$ can only increase. So~\eqref{eq:gram} remains true, and so do~\eqref{eq:outside} and~\eqref{eq:leak}. Moreover,
+\begin{equation}\label{eq:count}
+ \abs\cB\le2\sqrt k\,R .
+\end{equation}
+Indeed, before groups were discarded, each remaining position had $c_i>k^{-1/2}$, and the sum of these $c_i$ was at most~$R$. The discarded groups contribute at most $(2k+1)\eta^2R/k$ positions.
+
+\step{The axes}
+Let $h\le d$ be the number of columns of~$W$. The polar decomposition is $W=VH$ with $H=(W^*W)^{1/2}$ and a $d\times h$ matrix $V$ whose columns are orthonormal. The columns $v_j$ of $V$ are called \emph{axes}. There is one axis for each line in $U$, with the same index~$j$, and there are two axes for each $J\in\cS$, which form the $d\times2$ matrix~$V_J$. We use the same indices for the blocks of $h\times h$ matrices. Let $Z=H-I$. Then
+\begin{equation}\label{eq:Z}
+ \norm Z_2^2\le\frac{\eta^2R}k,\qquad\norm{Z^2}_2^2\le\frac{\eta^2R}k,\qquad\sum_J\norm{Z_{JJ}}_2\le\frac{\eta^2R}{2k},
+\end{equation}
+where the last sum is over all groups. To prove the first two bounds, note that $\norm{(H+I)\xi}$ is at least $\norm\xi$ and at least $\norm{(H-I)\xi}$. Apply this to the columns $\xi$ of~$Z$ and use $(H+I)Z=W^*W-I$. For the last bound, $(H^2)_{JJ}=I$ gives $2Z_{JJ}=-(Z^2)_{JJ}$. As $Z^2$ is positive semidefinite, the sum of the norms is at most $\frac12\tr Z^2$. So the sum over the diagonal blocks is of second order, no matter how many groups there are.
+
+Let $\Pi=VV^*$ and $P_\perp=I-\Pi$. We call the range of $P_\perp$ the \emph{missing dimensions}. Their number is $d-h$.
+
+\section{The saving is at most the variance}\label{sec:quadratic}
+
+\step{Notation}
+We write $S=S_c+T+T_y$, where $S_c$, $T$ and $T_y$ are the sums of $x_ix_i^*$ over the positions on the lines in $U$ and on the selected lines of the blocks in~$\cS$, over the positions in $\cB$, and over the positions of the vectors $y_J$, $J\in\cS$. Let
+\[
+ A=V^*SV,\qquad X=V^*TV,\qquad\pi_{bj}=\abs{\ip{x_b}{v_j}}^2\quad(b\in\cB).
+\]
+Let $C_0$ be the block diagonal $h\times h$ matrix with the blocks $kM_J$ for $J\in\cS$ and the entries $n_j$ for $j\in U$. Then $S_c=WC_0W^*$ and $V^*S_cV=HC_0H$. For $j\in U$ let
+\[
+ \nu_j=\sum_{b\in\cB}\pi_{bj}(1-\pi_{bj}),\qquad\varepsilon_j=\Bigl|A_{jj}-n_j-\sum_{b\in\cB}\pi_{bj}\Bigr| .
+\]
+Let $\nu=\sum_{j\in U}\nu_j$. We call this number the \emph{variance}. Let $P=\sum_b\sum_{j\in U}\pi_{bj}$, and let $P_s$ be the sum of the $\pi_{bj}$ over all $b\in\cB$ and the axes $j$ that belong to blocks. So $P+P_s=\tr X$. Finally let
+\begin{equation}\label{eq:diagonal}
+ \Delta=\sum_{J\in\cS}\norm{A_{JJ}-K_J}_2+\sum_{j\in U}\varepsilon_j,\qquad Y=\sum_{J\in\cS}\bigl(1-\norm{V_J^*y_J}^2\bigr) .
+\end{equation}
+
+\step{Diagonal errors}
+We have
+\begin{equation}\label{eq:Delta}
+ \Delta\le P_s+2\tau+8\eta^2R,\qquad Y\le\tau+2\eta^2R .
+\end{equation}
+First, $HC_0H-C_0=ZC_0+C_0Z+ZC_0Z$, and by~\eqref{eq:Z} its diagonal blocks have norms with a sum of at most
+\[
+ 2\norm{C_0}\sum_J\norm{Z_{JJ}}_2+\tr(ZC_0Z)\le4\eta^2R .
+\]
+Next consider $y_J=(1-\sigma_J^2)^{1/2}W_Jt_J+w$, where $w$ is orthogonal to the plane of the block and $\norm w=\sigma_J$. Since $V_J^*W_J=H_{JJ}=I+Z_{JJ}$ and $W_J^*w=0$, we get
+\[
+ \norm{V_J^*y_J-(1-\sigma_J^2)^{1/2}t_J}\le\norm{Z_{JJ}}_2+\norm{V_J-W_J}_2\,\sigma_J .
+\]
+As $\norm{V-W}_2=\norm Z_2$, the sum of these numbers is at most $\frac{\eta^2R}{2k}+\norm Z_2\sqrt\tau\le\eta^2R$. This implies the bound for~$Y$. It also implies that the numbers $\norm{V_J^*y_Jy_J^*V_J-t_Jt_J^*}_2$ have a sum of at most $\tau+2\eta^2R$. The vectors $y_J$ contribute at most $Y$ to all other diagonal blocks together, and $T$ contributes at most $P_s$ to those with index in~$\cS$. This proves~\eqref{eq:Delta}.
+
+\step{Lost squares}
+Let $S_*$ be the following matrix in the coordinates given by the axes and the missing dimensions. It is block diagonal. Its blocks are $K_J$ for $J\in\cS$, for $j\in U$ its entry is the point of $[k,k+1]$ that is closest to $A_{jj}$, and on the missing dimensions it is $(k+\frac12)I$. So $\norm{S_*-kI}\le2$. For $j\in U$ let
+\[
+ g_j=\nu_j+\varepsilon_j-f(A_{jj}) .
+\]
+We need the inequality
+\begin{equation}\label{eq:gj}
+ g_j\ge\dist(A_{jj},[k,k+1])^2 .
+\end{equation}
+For $0\le\theta\le1$ we have $f(x+\theta)=(1-\theta)f(x)+\theta f(x+1)+\theta(1-\theta)$. Since $f(n)\le0$ for all integers $n$, induction on the number of terms gives $f(n+\sum_b\pi_{bj})\le\nu_j$ for all integers~$n$. The function $\max(f,0)$ has the Lipschitz constant $1$, and it is at least $f(x)+\dist(x,[k,k+1])^2$. This proves~\eqref{eq:gj}. Now let
+\begin{equation}\label{eq:Q}
+ Q=\norm{S-S_*}_2^2+\sum_{j\in U}\bigl(g_j-\dist(A_{jj},[k,k+1])^2\bigr) .
+\end{equation}
+Then $Q\ge\norm{S-S_*}_2^2$, and $Q\ge\sum_jg_j$ because $\dist(A_{jj},[k,k+1])$ is an entry of $S-S_*$ up to its sign. We claim
+\begin{equation}\label{eq:main}
+ R+Q\le\nu+3\Delta+\tfrac14(d-h) .
+\end{equation}
+In $\tr f(S)=(2k+1)\tr S-\norm S_2^2-k(k+1)d$ each off-diagonal block of $S$ contributes minus the square of its norm. For $J\in\cS$ we have
+\[
+ \tr f(A_{JJ})=\tr f(K_J)+\tr\bigl(f'(K_J)(A_{JJ}-K_J)\bigr)-\norm{A_{JJ}-K_J}_2^2,
+\]
+and $\norm{f'(K_J)}_2=\norm{I-2t_Jt_J^*-2k(M_J-I)}_2\le\sqrt2(1+2ks)<3$. For $j\in U$ we have $f(A_{jj})=\nu_j+\varepsilon_j-g_j$. On the missing dimensions we use $f(x)=\frac14-(x-k-\frac12)^2$. Altogether, $\tr f(S)\le D_0+3\Delta+\nu+\frac14(d-h)-Q$, and~\eqref{eq:main} follows from~\eqref{eq:outside}.
+
+So the saving outside the blocks is at most the variance, up to errors, and the inequality keeps the number~$Q$, which measures how far $S$ is from being diagonal.
+
+\step{The errors are small}
+The change of coordinates affects the remaining vectors by
+\begin{equation}\label{eq:Theta}
+ \Theta:=\sum_{b\in\cB}\norm{(W-V)^*x_b}^2=\tr(ZXZ)\le2\eta^2R+\frac Qk .
+\end{equation}
+Indeed $(W-V)^*=ZV^*$. Since $0\le X\le A\le(k+2)I+V^*(S-S_*)V$, we get $\Theta\le(k+2)\tr Z^2+\sqrt Q\norm{Z^2}_2$, and then we use~\eqref{eq:Z} and $2\sqrt{\theta\theta'}\le\theta+\theta'$.
+
+For $b\in\cB$ and $j\in U$ let $t_{bj}=\abs{\ip{x_b}{u_j}}^2$, which is the contact of $b$ with each copy on the line~$j$. Then
+\begin{equation}\label{eq:P}
+ \sum_{b\in\cB}\sum_{j\in U}t_{bj}\le3\cdot10^4R,\qquad P\le6\cdot10^4R+2\Theta,\qquad P_s\le1.02L_c+101\Theta .
+\end{equation}
+The first bound follows from Lemma~\ref{lem:separation} and~\eqref{eq:cost}, because $b$ is not on the line $j$ and the line has at least $0.99k$ copies. For the second one use $(\theta+\theta')^2\le2\theta^2+2\theta'^2$ and~\eqref{eq:Theta}. For the third one use $(\theta+\theta')^2\le1.01\theta^2+101\theta'^2$ and
+\[
+ \sum_b\norm{W_J^*x_b}^2\le(1-s)^{-1}\sum_b\bigl(\abs{\ip{x_b}{u_J}}^2+\abs{\ip{x_b}{u_J'}}^2\bigr) .
+\]
+The sum of the right side over all $J\in\cS$ is at most $(1-\frac{0.52}k)^{-1}L_c$, by the definition of $L_c$ and $t\le t^q$.
+
+For the number of missing dimensions we compare traces on the range of~$P_\perp$. There $S$ has the trace at least $(k+\frac12)(d-h)-\sqrt{(d-h)Q}$ and at most $\abs\cB+Y$. By~\eqref{eq:count} this implies
+\begin{equation}\label{eq:missing}
+ d-h\le\frac{5R}{\sqrt k}+\frac Q{k^2} .
+\end{equation}
+Since $\nu\le P$, the inequalities~\eqref{eq:main}, \eqref{eq:Delta}, \eqref{eq:leak}, \eqref{eq:Theta}, \eqref{eq:P} and~\eqref{eq:missing} give $Q\le7\cdot10^4R+400\,Q/k$, and hence $Q\le10^5R$. We put this into the same inequalities once more and obtain
+\begin{equation}\label{eq:summary}
+\begin{gathered}
+ \Theta\le3\eta^2R,\qquad P\le7\cdot10^4R,\qquad Q\le10^5R,\qquad P_s+Y\le1.1L+400\eta^2R,\\
+ \Delta\le2.1L+400\eta^2R,\qquad R+Q\le\nu+7L+10^{-90}R .
+\end{gathered}
+\end{equation}
+
+\section{The cost is at least the variance}\label{sec:entropy}
+
+\step{A polynomial in place of the logarithm}
+For $0\le x\le1$ let
+\[
+ \ell(x)=(1-x)\Bigl(\kappa+(2-\kappa)(1-2x)+\tfrac16(1-2x)^2\Bigr),\qquad\psi(x)=x\ell(x) .
+\]
+
+\begin{lemma}\label{lem:entropy}
+\begin{enumerate}
+\item We have $0\le\ell(x)\le3$ for $0\le x\le1$, and $\ell(x)\le\log\frac1x$ for $0<x\le1$.
+\item If $x_i\ge0$ and $\sum_ix_i=1$, then
+\[
+ \sum_i\bigl(\psi(x_i)-\kappa x_i(1-x_i)\bigr)\ge\tfrac16\sum_ix_i(1-x_i)(1-2x_i)^2 .
+\]
+\item For $0\le x\le\frac14$ we have $\psi(x)-\kappa x(1-x)\ge0.3\,x(1-x)$.
+\item Let $0\le w\le M$, $M\ge1$ and $0\le r\le e^{-w}$. Then $\phi(t)\ge wr-M\abs{t-r}$ for $0\le t\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The bounds $0\le\ell\le3$ are clear since $1<\kappa<2$. The function $\log\frac1x-\ell(x)$ vanishes at $\frac12$ and at~$1$. Its derivative is
+\[
+ (1-2x)\Bigl(-\frac1x+2(2-\kappa)+\frac{5-6x}6\Bigr) .
+\]
+The second factor is increasing for $0<x\le1$, negative at $\frac12$ and positive at~$1$. So $\log\frac1x-\ell(x)$ decreases on $(0,\frac12]$, and on $[\frac12,1]$ it increases and then decreases. Hence it is nonnegative.
+
+(ii) The difference of both sides is $(2-\kappa)\sum_ix_i(1-x_i)(1-2x_i)$, and $\sum_i(x_i-3x_i^2+2x_i^3)=6\sum_{i<j<l}x_ix_jx_l\ge0$.
+
+(iii) follows from $\frac12(2-\kappa)>0.3$.
+
+(iv) If $t\le r$, then $\log\frac1t\ge w$ and $\phi(t)\ge wt\ge wr-M(r-t)$. If $t\ge r$, then $\phi(t)\ge\phi(r)-(t-r)\ge wr-M(t-r)$, since $\phi'\ge-1$.
+\end{proof}
+
+By (ii) the polynomial satisfies~\eqref{eq:entropyidea} and also controls how far we are from equality.
+
+\step{Contacts with the core lines}
+We have
+\begin{align}
+ &\sum_{b\in\cB}\sum_{j\in U}\abs{t_{bj}-\pi_{bj}}\le10^3\eta R,\label{eq:near}\\
+ &\sum_{b\in\cB}\sum_{j\in U}n_j\phi(t_{bj})\ge k\sum_{b\in\cB}\sum_{j\in U}\psi(\pi_{bj})-10^4\eta kR .\label{eq:lines}
+\end{align}
+The differences $\sqrt{t_{bj}}-\sqrt{\pi_{bj}}$ have squares with a sum of at most $\Theta\le3\eta^2R$, and the sums $\sqrt{t_{bj}}+\sqrt{\pi_{bj}}$ have squares with a sum of at most $2(3\cdot10^4+7\cdot10^4)R$. This proves~\eqref{eq:near}. For~\eqref{eq:lines} we use Lemma~\ref{lem:entropy}(iv) with $r=\pi_{bj}$, $w=\ell(r)$ and $M=3$. We also use $n_j\ge k-3\cdot10^4\sqrt k$ and $\sum\psi(\pi_{bj})\le3P$.
+
+\step{The remaining vectors on the axes}
+Next,
+\begin{equation}\label{eq:X}
+ \norm X_2\le3\eta\sqrt{kR} .
+\end{equation}
+Let $k'=k-3\cdot10^4\sqrt k$. Then $C_0\ge k'I$, and hence $HC_0H\ge k'H^2$. Therefore
+\[
+ X\le A-HC_0H\le(k+2-k')I+E,\qquad E=V^*(S-S_*)V-k'(H^2-I) .
+\]
+By~\eqref{eq:summary} and~\eqref{eq:gram}, $\norm E_2\le\sqrt Q+\eta\sqrt{kR}\le2\eta\sqrt{kR}$. We multiply by $X$ and take the trace. As $\tr X=P+P_s\le10^5R$, we get $\norm X_2^2\le4\cdot10^9\sqrt k\,R+2\eta\sqrt{kR}\,\norm X_2$, and this implies~\eqref{eq:X}.
+
+\step{The missing dimensions}
+For $b\in\cB$ let $\tilde x_b=P_\perp x_b$ and
+\[
+ z_b=\norm{\tilde x_b}^2,\qquad z_b'=1-\sum_{j\in U}\pi_{bj} .
+\]
+So $0\le z_b\le z_b'$, and $\sum_b(z_b'-z_b)=P_s$. Let $\cB_0$ be the set of all $b\in\cB$ that have some $\pi_{bj}>\frac14$ with $j\in U$. Then $\abs{\cB_0}\le4P\le3\cdot10^5R$. We claim
+\begin{equation}\label{eq:pairs}
+ \sum_{b,c\in\cB}\phi(t_{bc})\ge2k\sum_{b\in\cB_0}\psi(z_b')-6k(P_s+Y)-10^5\eta kR .
+\end{equation}
+
+Let $S_\perp=P_\perp SP_\perp$. Only $T$ and $T_y$ contribute to it, so that $S_\perp=P_\perp TP_\perp+P_\perp T_yP_\perp$. By the choice of $S_*$ the norm of $S_\perp-(k+\frac12)P_\perp$ is at most~$\sqrt Q$. We need the following fact.
+\begin{equation}\label{eq:fact}
+ \text{If }0\le G\le3S_\perp\text{ and }\tr G\le10^6R,\quad\text{then }\abs{\tr(GS_\perp)-k\tr G}\le10^6\sqrt k\,R .
+\end{equation}
+In fact, $\norm G_2^2\le3\tr(GS_\perp)\le3(k+\frac12)\tr G+3\sqrt Q\,\norm G_2$, and so $\norm G_2\le2\cdot10^3\sqrt{kR}$. The difference in~\eqref{eq:fact} is at most $\frac12\tr G+\sqrt Q\,\norm G_2$.
+
+For numbers $w_b\in[0,3]$ with $w_b=0$ for $b\notin\cB_0$ let $G=\sum_bw_b\tilde x_b\tilde x_b^*$. Then $G\le3P_\perp TP_\perp\le3S_\perp$ and $\tr G=\sum_bw_bz_b\le9\cdot10^5R$. With $r_{bc}=\abs{\ip{\tilde x_b}{\tilde x_c}}^2$ we get
+\begin{equation}\label{eq:weights}
+ \sum_{b,c\in\cB}w_br_{bc}=\tr(GP_\perp TP_\perp)=\tr(GS_\perp)-\tr(GP_\perp T_yP_\perp),
+\end{equation}
+where by~\eqref{eq:fact}, applied to $P_\perp T_yP_\perp$, whose trace is at most~$Y\le R$,
+\begin{equation}\label{eq:Ypart}
+ 0\le\tr(GP_\perp T_yP_\perp)\le3\tr(S_\perp P_\perp T_yP_\perp)\le3kY+3\cdot10^6\sqrt k\,R .
+\end{equation}
+
+We use this twice. First let $w_b=1$ for all $b\in\cB_0$. Then the sum of $r_{bc}$ over all pairs with $b\in\cB_0$ or $c\in\cB_0$ is at most $10^6kR$. On the other hand, over all pairs in $\cB$,
+\[
+ \sum_{b,c}\bigl(\sqrt{t_{bc}}-\sqrt{r_{bc}}\bigr)^2\le\sum_{b,c}\abs{\ip{\Pi x_b}{\Pi x_c}}^2=\norm X_2^2\le9\eta^2kR .
+\]
+So the inequality of Cauchy and Schwarz shows that the sum of $\abs{t_{bc}-r_{bc}}$ over the pairs with $b\in\cB_0$ or $c\in\cB_0$ is at most $10^4\eta kR$.
+
+Now let $w_b=\ell(z_b')$ for $b\in\cB_0$. By Lemma~\ref{lem:entropy}(i), $r_{bc}\le z_bz_c\le z_b'z_c'\le e^{-w_b-w_c}$. So Lemma~\ref{lem:entropy}(iv) with $M=6$ gives $\phi(t_{bc})\ge(w_b+w_c)r_{bc}-6\abs{t_{bc}-r_{bc}}$ for the pairs with $b\in\cB_0$ or $c\in\cB_0$. We drop all other pairs. By~\eqref{eq:weights}, \eqref{eq:Ypart} and~\eqref{eq:fact},
+\[
+ \sum_{b,c\in\cB}\phi(t_{bc})\ge2\sum_{b,c}w_br_{bc}-6\cdot10^4\eta kR\ge2k\sum_bw_bz_b-6kY-10^5\eta kR .
+\]
+Since $w_bz_b\ge\psi(z_b')-3(z_b'-z_b)$, this proves~\eqref{eq:pairs}.
+
+\step{Comparison of both bounds}
+For $b\in\cB$ let
+\[
+ \omega_b=\sum_{j\in U}\bigl(\psi(\pi_{bj})-\kappa\pi_{bj}(1-\pi_{bj})\bigr)+\begin{cases}\psi(z_b')&\text{if }b\in\cB_0,\\0&\text{otherwise.}\end{cases}
+\]
+If $b\in\cB_0$, then we apply Lemma~\ref{lem:entropy}(ii) to the numbers $\pi_{bj}$ with $j\in U$ together with~$z_b'$. If $b\notin\cB_0$, we use Lemma~\ref{lem:entropy}(iii). This gives
+\begin{equation}\label{eq:omega}
+\begin{aligned}
+ \omega_b&\ge\kappa z_b'(1-z_b')+\tfrac16\sum_{j\in U}\pi_{bj}(1-\pi_{bj})(1-2\pi_{bj})^2&&(b\in\cB_0),\\
+ \omega_b&\ge0.3\sum_{j\in U}\pi_{bj}(1-\pi_{bj})&&(b\notin\cB_0).
+\end{aligned}
+\end{equation}
+So all $\omega_b$ are nonnegative. Let $\omega=\sum_b\omega_b$.
+
+The residual $R$ contains the cost of the pairs in~\eqref{eq:outside}, of the pairs between $\cB$ and the lines in $U$ in both orders, and of the pairs in~$\cB$. No pair is counted twice. By~\eqref{eq:cost}, \eqref{eq:lines} and~\eqref{eq:pairs},
+\[
+ R\ge11L+2\gamma(\kappa\nu+\omega)-6\gamma(P_s+Y)-10^6\eta R\ge\nu+8L+0.7\,\omega-10^{-41}R .
+\]
+For the second inequality we have used~\eqref{eq:scale}, \eqref{eq:summary} and $\nu\le P$. In particular $11-6\cdot0.361\cdot1.1>8$. We compare this with the last inequality in~\eqref{eq:summary} and get
+\begin{equation}\label{eq:small}
+ Q+L+\omega\le10^{-40}R,\qquad\abs{\nu-R}\le10^{-38}R,\qquad\Delta+Y\le10^{-39}R .
+\end{equation}
+
+\section{A block that was missed}\label{sec:missed}
+
+We now find a position $b\in\cB$ and two lines $i,j\in U$ that form a block. All numbers of exceptions below are bounded by multiples of~$R$, where $R$ is a real number that may be small. We never round up to an integer.
+
+\step{Tests}
+We say that $b\in\cB_0$ is \emph{good} if
+\[
+ \omega_b\le10^{-30}\qquad\text{and}\qquad\sum_{j\in U}\abs{t_{bj}-\pi_{bj}}\le10^{-30} .
+\]
+By~\eqref{eq:near} and~\eqref{eq:small} at most $2\cdot10^{-10}R$ elements of $\cB_0$ are not good.
+
+Let $b$ be good. Since $1-z_b'>\frac14$, \eqref{eq:omega} implies $z_b'\le4\cdot10^{-30}$. By Lemma~\ref{lem:separation}, $\pi_{bj}\le1-10^{-4}+10^{-30}$. So $\pi_{bj}(1-\pi_{bj})\ge9\cdot10^{-5}$ if $\pi_{bj}>\frac14$, and then~\eqref{eq:omega} gives
+\[
+ \abs{\pi_{bj}-\tfrac12}\le10^{-12} .
+\]
+If $\pi_{bj}\le\frac14$, then the term of $j$ in~\eqref{eq:omega}, with the factor~$\frac16$, is at least $\frac1{32}\pi_{bj}$. So the sum of all $\pi_{bj}\le\frac14$ is at most $32\cdot10^{-30}$. It follows that \emph{exactly two} of the $\pi_{bj}$ with $j\in U$ are larger than~$\frac14$, and that their sum is at least $1-4\cdot10^{-29}$. We say that $b$ \emph{uses} these two axes.
+
+For an axis $j\in U$ let $\alpha_j$ be the sum of the following nonnegative numbers:
+\begin{itemize}
+\item $g_j$ and $\varepsilon_j$,
+\item $\sum_{b\in\cB}\abs{t_{bj}-\pi_{bj}}$,
+\item $\abs{\ip{y_J}{v_j}}^2$ and $\abs{\ip{y_J}{u_j}}^2$ for all $J\in\cS$,
+\item the sum of the squares of the absolute values of all entries in row $j$ of $S-S_*$,
+\item $k\norm{Ze_j}^2$, where $e_j$ is the standard unit vector for the axis~$j$.
+\end{itemize}
+By~\eqref{eq:small}, \eqref{eq:near} and~\eqref{eq:Z}, and since $\sum_J\sum_{j\in U}\abs{\ip{y_J}{u_j}}^2\le2L_y$ by the definition of~$L_y$, we have $\sum_{j\in U}\alpha_j\le10^{-38}R$. We say that $j$ is \emph{good} if $\alpha_j\le10^{-24}$.
+
+\step{A good position with two good axes}
+Suppose that every good $b$ uses an axis that is not good. Let $j$ be an axis that is not good. Every good $b$ that uses $j$ contributes at least $\frac15$ to $\nu_j=g_j-\varepsilon_j+f(A_{jj})\le g_j+\frac14$. So there are at most $5\alpha_j+\frac54\le2\cdot10^{24}\alpha_j$ of them. Hence there are at most $2\cdot10^{-14}R$ good elements of~$\cB_0$. Each $b$ contributes at most $\sum_{j\in U}\pi_{bj}\le1$ to~$\nu$. By~\eqref{eq:omega} the $b\notin\cB_0$ contribute at most $\omega/0.3$ altogether. So $\nu\le10^{-9}R$, which contradicts~\eqref{eq:small} because $R>0$.
+
+Therefore we can fix a good $b$ that uses two good axes $i$ and~$j$. The rest of the proof shows that $b$ and the lines $i$ and $j$ form a block.
+
+\step{The other positions}
+Since $\nu_j\le\frac14+10^{-24}$, and $b$ contributes at least $\frac14-10^{-24}$ to~$\nu_j$, we have $\sum_{c\ne b}\pi_{cj}(1-\pi_{cj})\le2\cdot10^{-24}$. By Lemma~\ref{lem:separation} and $\alpha_j\le10^{-24}$ all factors $1-\pi_{cj}$ are at least $9\cdot10^{-5}$. Thus
+\begin{equation}\label{eq:others}
+ \sum_{c\in\cB,\,c\ne b}\pi_{cj}\le10^{-19},\qquad\sum_{c\in\cB,\,c\ne b}t_{cj}\le2\cdot10^{-19},
+\end{equation}
+and the same is true for~$i$.
+
+\step{Multiplicities}
+We have $f(A_{jj})=\nu_j+\varepsilon_j-g_j\ge\frac14-2\cdot10^{-24}$, and so $A_{jj}$ differs from $k+\frac12$ by at most $2\cdot10^{-12}$. On the other hand, by the definition of $\varepsilon_j$ and~\eqref{eq:others}, it differs from $n_j+\frac12$ by at most $2\cdot10^{-12}$. Since $n_j$ is an integer, $n_j=k$. In the same way $n_i=k$.
+
+\step{The angle between the two lines}
+We consider the entry $A_{ij}$ of $A=HC_0H+X+V^*T_yV$. It is an entry of $S-S_*$, and so $\abs{A_{ij}}\le10^{-12}$. The contribution of $b$ to $X_{ij}$ has the absolute value $\sqrt{\pi_{bi}\pi_{bj}}$, which differs from $\frac12$ by at most $10^{-12}$. By~\eqref{eq:others} the other $c\in\cB$ contribute at most $10^{-19}$, and $V^*T_yV$ contributes at most~$10^{-24}$. Finally, since $C_0-kI$ vanishes on $e_i$ and $e_j$, and $(H^2)_{ij}=(W^*W)_{ij}=\ip{u_i}{u_j}$,
+\[
+ (HC_0H)_{ij}=k\ip{u_i}{u_j}+\bigl(Z(C_0-kI)Z\bigr)_{ij},
+\]
+where the last term is at most $\norm{C_0-kI}\,\norm{Ze_i}\norm{Ze_j}\le10^{-24}$. We conclude that
+\[
+ 0.49\le k\abs{\ip{u_i}{u_j}}\le0.51 .
+\]
+
+\step{The block}
+The contacts $t_{bi}$ and $t_{bj}$ differ from $\frac12$ by at most $2\cdot10^{-12}$, and their sum is at least $1-10^{-28}$. The eigenvalues of the Gram matrix of $u_i,u_j$ are at most $1+\frac{0.51}k$. So the projection of $x_b$ onto the plane of the two lines has a squared norm of at least $(t_{bi}+t_{bj})/(1+\frac{0.51}k)\ge1-10^{-27}$. In particular, the contacts of the normalized projection are in $[0.48,0.52]$.
+
+It remains to consider a position $l$ that is neither $b$ nor on one of the two lines. If $l$ is on another line in $U$ or on a selected line of a block in~$\cS$, then its contacts with the lines $i$ and $j$ are at most $k^{-1/3}$ by~\eqref{eq:core}. If $l\in\cB$, they are at most $2\cdot10^{-19}$ by~\eqref{eq:others}. If $x_l$ is one of the vectors~$y_J$, they are at most~$10^{-24}$ because $i$ and $j$ are good. So they are always at most $2\cdot10^{-19}<\beta$. The projection of $x_l$ onto the plane then has a squared norm of at most $5\cdot10^{-19}$, and
+\[
+ \abs{\ip{x_b}{x_l}}\le\sqrt{5\cdot10^{-19}}+\sqrt{10^{-27}}<10^{-9}<\sqrt\beta .
+\]
+
+So $b$ and the lines $i$ and $j$ form a block of the original configuration. But the lines in $U$ do not belong to any block, by the choice of $U$ in Section~\ref{sec:align}. This contradiction shows that $\delta=0$, and Proposition~\ref{prop:R} is proved. \qed
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} has been checked in Lean~4~\cite{Lean} with the library mathlib~\cite{mathlib}. The source is distributed with this paper. The statement is in the file \texttt{Statement.lean} in the folder \texttt{FrameUniform}, which contains no proofs. It uses the definition of a repeated basis from the formalization of~\cite{P1}. There are two theorems, for real and for complex vectors. The first one is \texttt{transitionTheorem}. It says that $p_k$ exists, is unique and satisfies $2-\frac2k\le p_k<2$, that evenly repeated bases exist, have the energy~\eqref{eq:value} and are optimal for $0<p\le p_k$, and that for every $p>p_k$ there are vectors with smaller energy. The second one is \texttt{uniquenessTheorem}, which is part~(ii). The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}), and no result from the literature is assumed.
+
+The formal proof follows the same steps. The file \texttt{Interface.lean} states them as twelve parts and derives the first theorem from them.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Parts 1 and 2 & Section~\ref{sec:exponent} & Parts 6 and 7 & Section~\ref{sec:align}\\
+Parts 3 and 4 & Section~\ref{sec:minimizer} & Part 8 & Section~\ref{sec:quadratic}\\
+Part 5 & Section~\ref{sec:blocks} & Parts 9 and 10 & Section~\ref{sec:entropy}\\
+& & Parts 11 and 12 & Section~\ref{sec:missed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+It differs in details. It uses a direct estimate for $x\log x$ near $1$ in place of Taylor's formula in Lemma~\ref{lem:local}. Some constants are different. For part~(ii) of the theorem it uses that all inner products are $0$ or $1$ in absolute value, so that the energy for $p=1$ is the same, and then the equality case for $p=1$, which is due to V\'azquez Velasco~\cite{VV} and was formalized with~\cite{P1}. The comments in the source refer to the main estimates by numbers of their own, and the file \texttt{README.md} there has a table with the corresponding numbers in this paper.
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, from 22 to 24 December 2026, was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{BCGKO} R. Ben-Av, X. Chen, A. Goldberger, S. Kang and K. A. Okoudjou, Phase transitions for the minimizers of the $p$-frame potentials in $\R^2$, \emph{SIAM J. Discrete Math.} 38 (2024), 2243--2259, \href{https://arxiv.org/abs/2212.04444}{arXiv:2212.04444}.
+\bibitem{BF} J. J. Benedetto and M. Fickus, Finite normalized tight frames, \emph{Adv. Comput. Math.} 18 (2003), 357--385.
+\bibitem{CGGKO} X. Chen, V. Gonzales, E. Goodman, S. Kang and K. A. Okoudjou, Universal optimal configurations for the $p$-frame potentials, \emph{Adv. Comput. Math.} 46 (2020), Paper No. 4, \href{https://arxiv.org/abs/1902.03505}{arXiv:1902.03505}.
+\bibitem{EO} M. Ehler and K. A. Okoudjou, Minimization of the probabilistic $p$-frame potential, \emph{J. Statist. Plann. Inference} 142 (2012), 645--659, \href{https://arxiv.org/abs/1101.0140}{arXiv:1101.0140}.
+\bibitem{Eriksson} L. Eriksson, \emph{Repeated bases and the first transition in frame energy}, AIRR working paper ARR-2026-7QCCAGWWGY8PFT5E, version~1, 20 December 2026, \url{https://airr.science/papers/ARR-2026-7QCCAGWWGY8PFT5E/versions/v1/}.
+\bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
+\bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
+\bibitem{LM} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \emph{Probab. Theory Related Fields} 184 (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{MG} MattGaiser, \emph{arxiv-2212.04444}, Lean file submitted on 1 December 2026 to the GitHub repository \emph{lefttosolve2/open-math-agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/166239}{pull request 166239}.
+\bibitem{Mik} mikkolaaks0, \emph{arxiv-2212.04444.R1.H2}, Lean proof of 10 December 2026 in the GitHub repository \emph{lefttosolve2/open-math-agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/247596}{pull request 247596}, theorem \texttt{transition\_bounds}.
+\bibitem{Mik2} mikkolaaks0, Lean proofs submitted on 12 December 2026 to the GitHub repository \emph{lefttosolve2/open-math-agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/271777}{pull request 271777}, theorem \texttt{explicit\_competitor}, and \href{https://github.com/lefttosolve2/open-math-agents/pull/272414}{pull request 272414}, on the monotonicity of the exponent.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{mxym} mxym, \emph{Balanced repetitions minimize a shifted contact energy}, note of 18 November 2026 in the GitHub repository \emph{mxym/math}, \href{https://github.com/mxym/math/blob/a883a03d70/research/shifted-small-power-simplex-etf/PROOF.md}{research/shifted-small-power-simplex-etf}.
+\bibitem{Park} J. Park, Frame potentials and orthogonal vectors, \href{https://arxiv.org/abs/1902.09443}{arXiv:1902.09443} (2019).
+\bibitem{P1} S. Premkrishna, Repeated orthonormal bases minimize $p$-frame energies, preprint, December 2026. \url{https://github.com/ShrishPremkrishna/frame-energy-orthonormal-bases}.
+\bibitem{P2} S. Premkrishna, The first transition of the $p$-frame energy, preprint, December 2026. \url{https://github.com/ShrishPremkrishna/frame-energy-transition}.
+\bibitem{VV} A. V\'azquez Velasco, \emph{Balanced repetitions minimize frame energies}, note r045 of 12 December 2026 in the GitHub repository \emph{aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md}{commit a0afc4cb6}, \href{https://doi.org/10.5281/zenodo.25137866}{doi:10.5281/zenodo.25137866}.
+\bibitem{Riley} D. Riley, A sufficient condition for minimizing the energy of configurations on $S^1$ with an application to the $p$-frame potentials, \href{https://arxiv.org/abs/2612.29816}{arXiv:2612.29816} (2026).
+\bibitem{XX} Z. Xu and Z. Xu, The minimizers of the $p$-frame potential, \emph{Appl. Comput. Harmon. Anal.} 52 (2021), 366--379, \href{https://arxiv.org/abs/1907.10861}{arXiv:1907.10861}.
+\end{thebibliography}
+\end{document}
